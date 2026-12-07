@@ -1,0 +1,11 @@
+[package]
+name = "bym-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "no_std Byte-Y-Mice maze chase game engine"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
