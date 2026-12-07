@@ -17,15 +17,17 @@ randomness, no I/O, and `#![forbid(unsafe_code)]`.
 ## Build / test
 
 ```sh
-cargo test
+make check      # fmt-check + test
+make test       # cargo test (bym-core)
+make build
+make fmt
+make clippy
 ```
 
-(From this directory; runs the `bym-core` unit tests.)
-
-Format:
+Or directly:
 
 ```sh
-cargo fmt
+cargo test
 ```
 
 ## Core API
@@ -101,3 +103,10 @@ mouse, `C` cat, `D` dog, `Q` squirrel, `N` snake, `H` hawk, `O` owl.
   patrol, alignment swoop) so behavior is testable and portable.
 - The engine is a state machine only; rendering/input/real-time loops are up to
   the caller (fits a C ABI / wasm / embedded wrapper).
+
+## Status / integration notes
+
+- **Crate:** `bym-core` (`core/`), `no_std`, `forbid(unsafe_code)`, no dependencies.
+- **Tests:** 21 unit tests covering movement, win/loss, power-ups, and each creature/friendly-condition rule (see `core/src/lib.rs`).
+- **Intended use:** portable game authority/state machine for the arm-js appliance/referee/wasm UIs (same role as other livive-net game cores). Future work can add a C ABI/wasm wrapper, a `game-core` adapter, or extra levels/entities while keeping this core deterministic.
+- **Repo:** `jpeckenpaugh/bym-livive-net` (submodule at `vendor/bym-livive-net` in `arm-js`).
