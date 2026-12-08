@@ -1,0 +1,14 @@
+# Default configuration for Byte-Y-Mice (bym-core)
+
+[grid]
+rows = 15
+cols = 19
+
+[game]
+initial_lives = 3
+default_seed = 12648430 # 0xC0FFEE
+
+[scoring]
+crumb = 10
+cheese = 50
+bitten_cat = 200

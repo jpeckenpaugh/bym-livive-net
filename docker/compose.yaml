@@ -1,0 +1,6 @@
+services:
+  bym-core:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: cargo test --workspace --locked
